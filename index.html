@@ -18,6 +18,7 @@
       overflow-x: hidden;
     }
 
+    /* Animated Ambient Background */
     .blob {
       position: fixed;
       border-radius: 50%;
@@ -36,6 +37,7 @@
       100% { transform: translate(40px, -30px) scale(1.12); }
     }
 
+    /* Glassmorphism */
     .glass {
       background: rgba(17, 17, 24, 0.62);
       backdrop-filter: blur(18px);
@@ -77,6 +79,7 @@
 </head>
 <body class="relative flex flex-col justify-between">
 
+  <!-- Background Blobs -->
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
   <div class="blob blob-3"></div>
@@ -91,6 +94,10 @@
     </div>
 
     <button id="openSettingsBtn" class="glass px-4 py-2 rounded-full text-sm font-medium text-gray-200 hover:text-white flex items-center gap-2 transition">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
       Drive Setup
     </button>
   </header>
@@ -100,7 +107,7 @@
     <div class="w-full max-w-3xl text-center">
       <div class="inline-flex items-center gap-2 glass px-4 py-1.5 rounded-full text-xs uppercase tracking-widest text-pink-300 mb-6">
         <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
-        Direct Google Drive Storage • No Login Required
+        Malang Presents • Official Photo Vault
       </div>
 
       <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight leading-none mb-4">
@@ -111,56 +118,71 @@
         One Night. Endless Memories.
       </p>
 
+      <!-- Action Buttons -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
         <button id="openUploadBtn" class="btn-primary w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-base tracking-wide flex items-center justify-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
           UPLOAD YOUR PHOTOS
         </button>
 
-        <a id="viewAllBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-base tracking-wide flex items-center justify-center gap-2.5 text-white">
+        <a id="viewAllBtn" href="https://drive.google.com/drive/folders/1AKy-rbTb56JSe8YmnlmHGPFuHsyWHEVi" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-base tracking-wide flex items-center justify-center gap-2.5 text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-purple-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
           VIEW ALL PHOTOS
         </a>
       </div>
 
+      <!-- Info Strip -->
       <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
         <div class="glass p-4 rounded-2xl">
-          <p class="text-xs text-pink-400 font-semibold uppercase tracking-wider mb-1">Direct Drive Upload</p>
-          <p class="text-sm text-gray-300">Photos go straight to Google Drive—not Supabase.</p>
+          <p class="text-xs text-pink-400 font-semibold uppercase tracking-wider mb-1">No Login Needed</p>
+          <p class="text-sm text-gray-300">Upload directly from your phone or PC in seconds.</p>
         </div>
         <div class="glass p-4 rounded-2xl">
           <p class="text-xs text-purple-400 font-semibold uppercase tracking-wider mb-1">Original Quality</p>
-          <p class="text-sm text-gray-300">Full resolution JPG, JPEG, PNG &amp; WEBP preserved.</p>
+          <p class="text-sm text-gray-300">Every photo goes straight to the shared Drive folder.</p>
         </div>
         <div class="glass p-4 rounded-2xl">
-          <p class="text-xs text-indigo-400 font-semibold uppercase tracking-wider mb-1">Single Folder</p>
-          <p class="text-sm text-gray-300">Saved in <span class="text-white font-medium">AFTER PARTY - EVENT PHOTOS</span>.</p>
+          <p class="text-xs text-indigo-400 font-semibold uppercase tracking-wider mb-1">One Event Folder</p>
+          <p class="text-sm text-gray-300">Stored in <span class="text-white font-medium">AFTER PARTY - EVENT PHOTOS</span>.</p>
         </div>
       </div>
     </div>
   </main>
 
+  <!-- Footer -->
   <footer class="relative z-10 text-center py-6 px-4 text-xs text-gray-500">
-    Malang • AFTER PARTY • Google Drive Photo Sharing
+    Malang • AFTER PARTY Photo Sharing • Direct Google Drive Storage
   </footer>
 
   <!-- UPLOAD MODAL -->
   <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="glass w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative max-h-[90vh] flex flex-col">
-      <button id="closeUploadBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+      <button id="closeUploadBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none">×</button>
 
       <h2 class="text-2xl font-bold mb-1">Upload Your Photos</h2>
-      <p class="text-sm text-gray-400 mb-5">JPG, JPEG, PNG &amp; WEBP • Max <span id="maxSizeLabel">15</span>MB per photo • Direct to Google Drive</p>
+      <p class="text-sm text-gray-400 mb-5">JPG, JPEG, PNG & WEBP • Max <span id="maxSizeLabel">15</span>MB per photo • Direct to Google Drive</p>
 
+      <!-- Dropzone -->
       <div id="dropzone" class="border-2 border-dashed border-white/20 rounded-2xl p-8 text-center cursor-pointer hover:border-pink-400/70 transition mb-4">
         <input id="fileInput" type="file" multiple accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" />
-        <p class="font-medium text-white">Drag &amp; drop photos here, or <span class="text-pink-400 underline">choose from device</span></p>
-        <p class="text-xs text-gray-400 mt-1">Select single or multiple photos</p>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mx-auto text-pink-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+        </svg>
+        <p class="font-medium text-white">Drag & drop photos here, or <span class="text-pink-400 underline">browse gallery</span></p>
+        <p class="text-xs text-gray-400 mt-1">Select multiple photos at once</p>
       </div>
 
+      <!-- Status / Toast inside modal -->
       <div id="uploadStatus" class="hidden mb-4 p-3 rounded-xl text-sm font-medium"></div>
 
+      <!-- Progress Bar -->
       <div id="progressWrap" class="hidden mb-4">
         <div class="flex justify-between text-xs text-gray-300 mb-1">
-          <span id="progressText">Uploading to Google Drive...</span>
+          <span id="progressText">Uploading...</span>
           <span id="progressPct">0%</span>
         </div>
         <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
@@ -168,8 +190,10 @@
         </div>
       </div>
 
+      <!-- Previews -->
       <div id="previewGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 overflow-y-auto max-h-56 pr-1 mb-5"></div>
 
+      <!-- Final Upload Button -->
       <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
         <span id="selectedCount" class="text-sm text-gray-400">0 photos selected</span>
         <div class="flex gap-2">
@@ -182,24 +206,30 @@
     </div>
   </div>
 
-  <!-- DRIVE SETUP MODAL -->
+  <!-- BACKEND & GOOGLE DRIVE CONFIG MODAL -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="glass w-full max-w-xl rounded-3xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
-      <button id="closeSettingsBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+      <button id="closeSettingsBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none">×</button>
 
-      <h2 class="text-2xl font-bold mb-1">Google Drive Setup</h2>
-      <p class="text-sm text-gray-400 mb-5">Apne <span class="text-white">AFTER PARTY - EVENT PHOTOS</span> folder ka public link aur apna Google Drive upload webhook/endpoint URL yahan daalein.</p>
+      <h2 class="text-2xl font-bold mb-1">Drive & Supabase Configuration</h2>
+      <p class="text-sm text-gray-400 mb-5">Photos are never stored in Supabase Storage—they go straight to your Google Drive folder via your backend endpoint.</p>
 
       <div class="space-y-4">
         <div>
           <label class="block text-xs uppercase tracking-wider text-gray-300 mb-1.5">Public Google Drive Folder URL</label>
-          <input id="cfgFolderUrl" type="url" placeholder="https://drive.google.com/drive/folders/YOUR_FOLDER_ID"
+          <input id="cfgFolderUrl" type="url"
             class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-500" />
         </div>
 
         <div>
-          <label class="block text-xs uppercase tracking-wider text-gray-300 mb-1.5">Google Drive Upload Endpoint URL</label>
-          <input id="cfgEndpoint" type="url" placeholder="https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec"
+          <label class="block text-xs uppercase tracking-wider text-gray-300 mb-1.5">Supabase Project URL</label>
+          <input id="cfgSupabaseUrl" type="url"
+            class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-300 mb-1.5">Upload Endpoint URL (POST multipart/form-data)</label>
+          <input id="cfgEndpoint" type="url" placeholder="https://yevumyojcqfythpmgkwf.supabase.co/functions/v1/upload-to-drive"
             class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-500" />
         </div>
 
@@ -209,22 +239,32 @@
             class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-500" />
         </div>
 
-        <button id="saveSettingsBtn" class="btn-primary w-full py-3 rounded-xl font-semibold text-sm">Save Drive Setup</button>
-        <p id="settingsMsg" class="text-xs text-emerald-400 hidden text-center">Saved!</p>
+        <button id="saveSettingsBtn" class="btn-primary w-full py-3 rounded-xl font-semibold text-sm">Save Configuration</button>
+        <p id="settingsMsg" class="text-xs text-emerald-400 hidden text-center">Configuration saved!</p>
       </div>
     </div>
   </div>
 
   <script>
-    const DRIVE_CONFIG = {
-      folderUrl: localStorage.getItem('malang_drive_folder_url') || 'https://drive.google.com/drive/folders/REPLACE_WITH_YOUR_FOLDER_ID',
-      uploadEndpoint: localStorage.getItem('malang_drive_upload_url') || '',
-      maxSizeMB: Number(localStorage.getItem('malang_drive_max_mb')) || 15,
+    // =========================================================
+    // CONFIGURED WITH YOUR LINKS
+    // Never put Google Drive private keys or OAuth tokens here.
+    // =========================================================
+    const INITIAL_FOLDER_URL = 'https://drive.google.com/drive/folders/1AKy-rbTb56JSe8YmnlmHGPFuHsyWHEVi';
+    const INITIAL_SUPABASE_URL = 'https://yevumyojcqfythpmgkwf.supabase.co';
+    const INITIAL_UPLOAD_ENDPOINT = `${INITIAL_SUPABASE_URL}/functions/v1/upload-to-drive`;
+
+    const APP_CONFIG = {
+      folderUrl: localStorage.getItem('malang_drive_url') || INITIAL_FOLDER_URL,
+      supabaseUrl: localStorage.getItem('malang_supabase_url') || INITIAL_SUPABASE_URL,
+      uploadEndpoint: localStorage.getItem('malang_upload_endpoint') || INITIAL_UPLOAD_ENDPOINT,
+      maxSizeMB: Number(localStorage.getItem('malang_max_mb')) || 15,
       allowedTypes: ['image/jpeg', 'image/jpg', 'image/png', 'image/webp']
     };
 
     let selectedFiles = [];
 
+    // Elements
     const viewAllBtn = document.getElementById('viewAllBtn');
     const uploadModal = document.getElementById('uploadModal');
     const openUploadBtn = document.getElementById('openUploadBtn');
@@ -246,20 +286,23 @@
     const openSettingsBtn = document.getElementById('openSettingsBtn');
     const closeSettingsBtn = document.getElementById('closeSettingsBtn');
     const cfgFolderUrl = document.getElementById('cfgFolderUrl');
+    const cfgSupabaseUrl = document.getElementById('cfgSupabaseUrl');
     const cfgEndpoint = document.getElementById('cfgEndpoint');
     const cfgMaxSize = document.getElementById('cfgMaxSize');
     const saveSettingsBtn = document.getElementById('saveSettingsBtn');
     const settingsMsg = document.getElementById('settingsMsg');
 
-    function syncUI() {
-      viewAllBtn.href = DRIVE_CONFIG.folderUrl;
-      maxSizeLabel.textContent = DRIVE_CONFIG.maxSizeMB;
-      cfgFolderUrl.value = DRIVE_CONFIG.folderUrl;
-      cfgEndpoint.value = DRIVE_CONFIG.uploadEndpoint;
-      cfgMaxSize.value = DRIVE_CONFIG.maxSizeMB;
+    function applyConfig() {
+      viewAllBtn.href = APP_CONFIG.folderUrl;
+      maxSizeLabel.textContent = APP_CONFIG.maxSizeMB;
+      cfgFolderUrl.value = APP_CONFIG.folderUrl;
+      cfgSupabaseUrl.value = APP_CONFIG.supabaseUrl;
+      cfgEndpoint.value = APP_CONFIG.uploadEndpoint;
+      cfgMaxSize.value = APP_CONFIG.maxSizeMB;
     }
-    syncUI();
+    applyConfig();
 
+    // Modal Toggles
     openUploadBtn.addEventListener('click', () => {
       uploadModal.classList.remove('hidden');
       uploadModal.classList.add('flex');
@@ -280,18 +323,21 @@
     });
 
     saveSettingsBtn.addEventListener('click', () => {
-      DRIVE_CONFIG.folderUrl = cfgFolderUrl.value.trim() || DRIVE_CONFIG.folderUrl;
-      DRIVE_CONFIG.uploadEndpoint = cfgEndpoint.value.trim();
-      DRIVE_CONFIG.maxSizeMB = Math.max(1, Number(cfgMaxSize.value) || 15);
+      APP_CONFIG.folderUrl = cfgFolderUrl.value.trim() || INITIAL_FOLDER_URL;
+      APP_CONFIG.supabaseUrl = (cfgSupabaseUrl.value.trim() || INITIAL_SUPABASE_URL).replace(/\/+$/, '');
+      APP_CONFIG.uploadEndpoint = cfgEndpoint.value.trim() || `${APP_CONFIG.supabaseUrl}/functions/v1/upload-to-drive`;
+      APP_CONFIG.maxSizeMB = Math.max(1, Number(cfgMaxSize.value) || 15);
 
-      localStorage.setItem('malang_drive_folder_url', DRIVE_CONFIG.folderUrl);
-      localStorage.setItem('malang_drive_upload_url', DRIVE_CONFIG.uploadEndpoint);
-      localStorage.setItem('malang_drive_max_mb', String(DRIVE_CONFIG.maxSizeMB));
+      localStorage.setItem('malang_drive_url', APP_CONFIG.folderUrl);
+      localStorage.setItem('malang_supabase_url', APP_CONFIG.supabaseUrl);
+      localStorage.setItem('malang_upload_endpoint', APP_CONFIG.uploadEndpoint);
+      localStorage.setItem('malang_max_mb', String(APP_CONFIG.maxSizeMB));
 
-      syncUI();
+      applyConfig();
       settingsMsg.classList.remove('hidden');
     });
 
+    // Status Helper
     function showStatus(msg, type = 'info') {
       uploadStatus.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-red-500/20', 'text-red-300', 'bg-purple-500/20', 'text-purple-200');
       if (type === 'success') uploadStatus.classList.add('bg-emerald-500/20', 'text-emerald-300');
@@ -300,22 +346,27 @@
       uploadStatus.textContent = msg;
     }
 
+    // File Validation & Selection
     function handleFiles(fileList) {
       uploadStatus.classList.add('hidden');
-      const maxBytes = DRIVE_CONFIG.maxSizeMB * 1024 * 1024;
+      const maxBytes = APP_CONFIG.maxSizeMB * 1024 * 1024;
       let rejected = 0;
 
       Array.from(fileList).forEach((file) => {
-        if (!DRIVE_CONFIG.allowedTypes.includes(file.type.toLowerCase()) || file.size > maxBytes) {
+        if (!APP_CONFIG.allowedTypes.includes(file.type.toLowerCase())) {
           rejected++;
           return;
         }
-        const duplicate = selectedFiles.some(f => f.name === file.name && f.size === file.size);
-        if (!duplicate) selectedFiles.push(file);
+        if (file.size > maxBytes) {
+          rejected++;
+          return;
+        }
+        const isDuplicate = selectedFiles.some(f => f.name === file.name && f.size === file.size);
+        if (!isDuplicate) selectedFiles.push(file);
       });
 
       if (rejected > 0) {
-        showStatus(`${rejected} photo skip hui (sirf JPG, JPEG, PNG, WEBP aur max ${DRIVE_CONFIG.maxSizeMB}MB allowed hai).`, 'error');
+        showStatus(`${rejected} file(s) skipped (invalid format or larger than ${APP_CONFIG.maxSizeMB}MB).`, 'error');
       }
       renderPreviews();
     }
@@ -325,17 +376,18 @@
       selectedFiles.forEach((file, idx) => {
         const url = URL.createObjectURL(file);
         const card = document.createElement('div');
-        card.className = 'relative rounded-xl overflow-hidden aspect-square bg-black/40 border border-white/10';
+        card.className = 'relative group rounded-xl overflow-hidden aspect-square bg-black/40 border border-white/10';
         card.innerHTML = `
           <img src="${url}" alt="${file.name}" class="w-full h-full object-cover" />
-          <button data-idx="${idx}" class="remove-file absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/75 text-white text-xs flex items-center justify-center hover:bg-pink-600 transition">&times;</button>
+          <button data-idx="${idx}" class="remove-file absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/75 text-white text-xs flex items-center justify-center hover:bg-pink-600 transition">×</button>
         `;
         previewGrid.appendChild(card);
       });
 
       document.querySelectorAll('.remove-file').forEach(btn => {
         btn.addEventListener('click', (e) => {
-          selectedFiles.splice(Number(e.currentTarget.dataset.idx), 1);
+          const i = Number(e.currentTarget.dataset.idx);
+          selectedFiles.splice(i, 1);
           renderPreviews();
         });
       });
@@ -345,6 +397,7 @@
       clearFilesBtn.classList.toggle('hidden', selectedFiles.length === 0);
     }
 
+    // Drag & Drop Events
     dropzone.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
 
@@ -370,20 +423,12 @@
       progressWrap.classList.add('hidden');
     });
 
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result).split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
+    // Real Upload to Backend API (No fake success)
     startUploadBtn.addEventListener('click', async () => {
       if (selectedFiles.length === 0) return;
 
-      if (!DRIVE_CONFIG.uploadEndpoint) {
-        showStatus('Google Drive Upload Endpoint set nahi hai. Upar "Drive Setup" mein apna endpoint URL daalein.', 'error');
+      if (!APP_CONFIG.uploadEndpoint) {
+        showStatus('Upload Endpoint URL is missing. Open Drive Setup and enter your endpoint.', 'error');
         return;
       }
 
@@ -392,32 +437,26 @@
       progressWrap.classList.remove('hidden');
       uploadStatus.classList.add('hidden');
 
-      let uploaded = 0;
-      let failed = 0;
+      let uploadedCount = 0;
+      let failedCount = 0;
 
       for (let i = 0; i < selectedFiles.length; i++) {
         const file = selectedFiles[i];
-        progressText.textContent = `Uploading ${i + 1}/${selectedFiles.length}: ${file.name}`;
+        progressText.textContent = `Uploading ${i + 1} of ${selectedFiles.length}: ${file.name}`;
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('folderUrl', APP_CONFIG.folderUrl);
 
         try {
-          const base64Data = await fileToBase64(file);
-          const res = await fetch(DRIVE_CONFIG.uploadEndpoint, {
+          const res = await fetch(APP_CONFIG.uploadEndpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              fileName: file.name,
-              mimeType: file.type,
-              base64Data
-            })
+            body: formData
           });
-
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          if (data && data.ok === false) throw new Error(data.error || 'Drive upload failed');
-          uploaded++;
+          uploadedCount++;
         } catch (err) {
-          console.error('Upload error:', file.name, err);
-          failed++;
+          console.error('Upload failed:', file.name, err);
+          failedCount++;
         }
 
         const pct = Math.round(((i + 1) / selectedFiles.length) * 100);
@@ -425,13 +464,13 @@
         progressPct.textContent = `${pct}%`;
       }
 
-      if (failed === 0) {
-        showStatus(`${uploaded} photo(s) seedha Google Drive folder mein upload ho gayi!`, 'success');
+      if (failedCount === 0) {
+        showStatus(`Successfully uploaded ${uploadedCount} photo(s) to AFTER PARTY - EVENT PHOTOS!`, 'success');
         selectedFiles = [];
         fileInput.value = '';
         renderPreviews();
       } else {
-        showStatus(`${uploaded} upload hui, ${failed} fail hui. Endpoint aur Drive folder permissions check karein.`, 'error');
+        showStatus(`Uploaded ${uploadedCount}, failed ${failedCount}. Ensure your backend upload function is deployed and connected to Google Drive.`, 'error');
         startUploadBtn.disabled = false;
         clearFilesBtn.classList.remove('hidden');
       }
