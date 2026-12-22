@@ -1,1 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malang — AFTER PARTY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #050507;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
 
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.4;
+      z-index: 0;
+      pointer-events: none;
+      animation: float 14s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 420px; height: 420px; background: #9333ea; top: -120px; left: -100px; }
+    .blob-2 { width: 480px; height: 480px; background: #ec4899; bottom: -140px; right: -100px; animation-delay: -5s; }
+    .blob-3 { width: 320px; height: 320px; background: #6366f1; top: 40%; left: 45%; opacity: 0.25; animation-delay: -9s; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.12); }
+    }
+
+    .glass {
+      background: rgba(17, 17, 24, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #f472b6 0%, #c084fc 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+      box-shadow: 0 10px 30px -10px rgba(236, 72, 153, 0.6);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -8px rgba(236, 72, 153, 0.78);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .dropzone-active {
+      border-color: #ec4899 !important;
+      background: rgba(236, 72, 153, 0.1) !important;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col justify-between">
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Navbar -->
+  <header class="relative z-10 w-full max-w-6xl mx-auto px-5 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center font-extrabold text-lg shadow-lg">
+        M
+      </div>
+      <span class="text-xl font-bold tracking-wider">MALANG</span>
+    </div>
+
+    <button id="openSettingsBtn" class="glass px-4 py-2 rounded-full text-sm font-medium text-gray-200 hover:text-white flex items-center gap-2 transition">
+      Drive Setup
+    </button>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-5 py-12">
+    <div class="w-full max-w-3xl text-center">
+      <div class="inline-flex items-center gap-2 glass px-4 py-1.5 rounded-full text-xs uppercase tracking-widest text-pink-300 mb-6">
+        <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+        Direct Google Drive Storage • No Login Required
+      </div>
+
+      <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight leading-none mb-4">
+        AFTER <span class="gradient-text">PARTY</span>
+      </h1>
+
+      <p class="text-lg sm:text-2xl text-gray-300 font-light tracking-wide mb-10">
+        One Night. Endless Memories.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
+        <button id="openUploadBtn" class="btn-primary w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-base tracking-wide flex items-center justify-center gap-2.5">
+          UPLOAD YOUR PHOTOS
+        </button>
+
+        <a id="viewAllBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-base tracking-wide flex items-center justify-center gap-2.5 text-white">
+          VIEW ALL PHOTOS
+        </a>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+        <div class="glass p-4 rounded-2xl">
+          <p class="text-xs text-pink-400 font-semibold uppercase tracking-wider mb-1">Direct Drive Upload</p>
+          <p class="text-sm text-gray-300">Photos go straight to Google Drive—not Supabase.</p>
+        </div>
+        <div class="glass p-4 rounded-2xl">
+          <p class="text-xs text-purple-400 font-semibold uppercase tracking-wider mb-1">Original Quality</p>
+          <p class="text-sm text-gray-300">Full resolution JPG, JPEG, PNG &amp; WEBP preserved.</p>
+        </div>
+        <div class="glass p-4 rounded-2xl">
+          <p class="text-xs text-indigo-400 font-semibold uppercase tracking-wider mb-1">Single Folder</p>
+          <p class="text-sm text-gray-300">Saved in <span class="text-white font-medium">AFTER PARTY - EVENT PHOTOS</span>.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="relative z-10 text-center py-6 px-4 text-xs text-gray-500">
+    Malang • AFTER PARTY • Google Drive Photo Sharing
+  </footer>
+
+  <!-- UPLOAD MODAL -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative max-h-[90vh] flex flex-col">
+      <button id="closeUploadBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+
+      <h2 class="text-2xl font-bold mb-1">Upload Your Photos</h2>
+      <p class="text-sm text-gray-400 mb-5">JPG, JPEG, PNG &amp; WEBP • Max <span id="maxSizeLabel">15</span>MB per photo • Direct to Google Drive</p>
+
+      <div id="dropzone" class="border-2 border-dashed border-white/20 rounded-2xl p-8 text-center cursor-pointer hover:border-pink-400/70 transition mb-4">
+        <input id="fileInput" type="file" multiple accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" />
+        <p class="font-medium text-white">Drag &amp; drop photos here, or <span class="text-pink-400 underline">choose from device</span></p>
+        <p class="text-xs text-gray-400 mt-1">Select single or multiple photos</p>
+      </div>
+
+      <div id="uploadStatus" class="hidden mb-4 p-3 rounded-xl text-sm font-medium"></div>
+
+      <div id="progressWrap" class="hidden mb-4">
+        <div class="flex justify-between text-xs text-gray-300 mb-1">
+          <span id="progressText">Uploading to Google Drive...</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-200" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="previewGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 overflow-y-auto max-h-56 pr-1 mb-5"></div>
+
+      <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
+        <span id="selectedCount" class="text-sm text-gray-400">0 photos selected</span>
+        <div class="flex gap-2">
+          <button id="clearFilesBtn" class="btn-secondary px-4 py-2.5 rounded-xl text-sm hidden">Clear</button>
+          <button id="startUploadBtn" class="btn-primary px-6 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+            Upload to Google Drive
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRIVE SETUP MODAL -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass w-full max-w-xl rounded-3xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button id="closeSettingsBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+
+      <h2 class="text-2xl font-bold mb-1">Google Drive Setup</h2>
+      <p class="text-sm text-gray-400 mb-5">Apne <span class="text-white">AFTER PARTY - EVENT PHOTOS</span> folder ka public link aur apna Google Drive upload webhook/endpoint URL yahan daalein.</p>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-300 mb-1.5">Public Google Drive Folder URL</label>
+          <input id="cfgFolderUrl" type="url" placeholder="https://drive.google.com/drive/folders/YOUR_FOLDER_ID"
+            class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-300 mb-1.5">Google Drive Upload Endpoint URL</label>
+          <input id="cfgEndpoint" type="url" placeholder="https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec"
+            class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-300 mb-1.5">Max File Size (MB)</label>
+          <input id="cfgMaxSize" type="number" min="1" max="50" value="15"
+            class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-500" />
+        </div>
+
+        <button id="saveSettingsBtn" class="btn-primary w-full py-3 rounded-xl font-semibold text-sm">Save Drive Setup</button>
+        <p id="settingsMsg" class="text-xs text-emerald-400 hidden text-center">Saved!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DRIVE_CONFIG = {
+      folderUrl: localStorage.getItem('malang_drive_folder_url') || 'https://drive.google.com/drive/folders/REPLACE_WITH_YOUR_FOLDER_ID',
+      uploadEndpoint: localStorage.getItem('malang_drive_upload_url') || '',
+      maxSizeMB: Number(localStorage.getItem('malang_drive_max_mb')) || 15,
+      allowedTypes: ['image/jpeg', 'image/jpg', 'image/png', 'image/webp']
+    };
+
+    let selectedFiles = [];
+
+    const viewAllBtn = document.getElementById('viewAllBtn');
+    const uploadModal = document.getElementById('uploadModal');
+    const openUploadBtn = document.getElementById('openUploadBtn');
+    const closeUploadBtn = document.getElementById('closeUploadBtn');
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const previewGrid = document.getElementById('previewGrid');
+    const selectedCount = document.getElementById('selectedCount');
+    const clearFilesBtn = document.getElementById('clearFilesBtn');
+    const startUploadBtn = document.getElementById('startUploadBtn');
+    const uploadStatus = document.getElementById('uploadStatus');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const progressPct = document.getElementById('progressPct');
+    const progressText = document.getElementById('progressText');
+    const maxSizeLabel = document.getElementById('maxSizeLabel');
+
+    const settingsModal = document.getElementById('settingsModal');
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
+    const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+    const cfgFolderUrl = document.getElementById('cfgFolderUrl');
+    const cfgEndpoint = document.getElementById('cfgEndpoint');
+    const cfgMaxSize = document.getElementById('cfgMaxSize');
+    const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+    const settingsMsg = document.getElementById('settingsMsg');
+
+    function syncUI() {
+      viewAllBtn.href = DRIVE_CONFIG.folderUrl;
+      maxSizeLabel.textContent = DRIVE_CONFIG.maxSizeMB;
+      cfgFolderUrl.value = DRIVE_CONFIG.folderUrl;
+      cfgEndpoint.value = DRIVE_CONFIG.uploadEndpoint;
+      cfgMaxSize.value = DRIVE_CONFIG.maxSizeMB;
+    }
+    syncUI();
+
+    openUploadBtn.addEventListener('click', () => {
+      uploadModal.classList.remove('hidden');
+      uploadModal.classList.add('flex');
+    });
+    closeUploadBtn.addEventListener('click', () => {
+      uploadModal.classList.add('hidden');
+      uploadModal.classList.remove('flex');
+    });
+
+    openSettingsBtn.addEventListener('click', () => {
+      settingsMsg.classList.add('hidden');
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    });
+    closeSettingsBtn.addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    });
+
+    saveSettingsBtn.addEventListener('click', () => {
+      DRIVE_CONFIG.folderUrl = cfgFolderUrl.value.trim() || DRIVE_CONFIG.folderUrl;
+      DRIVE_CONFIG.uploadEndpoint = cfgEndpoint.value.trim();
+      DRIVE_CONFIG.maxSizeMB = Math.max(1, Number(cfgMaxSize.value) || 15);
+
+      localStorage.setItem('malang_drive_folder_url', DRIVE_CONFIG.folderUrl);
+      localStorage.setItem('malang_drive_upload_url', DRIVE_CONFIG.uploadEndpoint);
+      localStorage.setItem('malang_drive_max_mb', String(DRIVE_CONFIG.maxSizeMB));
+
+      syncUI();
+      settingsMsg.classList.remove('hidden');
+    });
+
+    function showStatus(msg, type = 'info') {
+      uploadStatus.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-red-500/20', 'text-red-300', 'bg-purple-500/20', 'text-purple-200');
+      if (type === 'success') uploadStatus.classList.add('bg-emerald-500/20', 'text-emerald-300');
+      else if (type === 'error') uploadStatus.classList.add('bg-red-500/20', 'text-red-300');
+      else uploadStatus.classList.add('bg-purple-500/20', 'text-purple-200');
+      uploadStatus.textContent = msg;
+    }
+
+    function handleFiles(fileList) {
+      uploadStatus.classList.add('hidden');
+      const maxBytes = DRIVE_CONFIG.maxSizeMB * 1024 * 1024;
+      let rejected = 0;
+
+      Array.from(fileList).forEach((file) => {
+        if (!DRIVE_CONFIG.allowedTypes.includes(file.type.toLowerCase()) || file.size > maxBytes) {
+          rejected++;
+          return;
+        }
+        const duplicate = selectedFiles.some(f => f.name === file.name && f.size === file.size);
+        if (!duplicate) selectedFiles.push(file);
+      });
+
+      if (rejected > 0) {
+        showStatus(`${rejected} photo skip hui (sirf JPG, JPEG, PNG, WEBP aur max ${DRIVE_CONFIG.maxSizeMB}MB allowed hai).`, 'error');
+      }
+      renderPreviews();
+    }
+
+    function renderPreviews() {
+      previewGrid.innerHTML = '';
+      selectedFiles.forEach((file, idx) => {
+        const url = URL.createObjectURL(file);
+        const card = document.createElement('div');
+        card.className = 'relative rounded-xl overflow-hidden aspect-square bg-black/40 border border-white/10';
+        card.innerHTML = `
+          <img src="${url}" alt="${file.name}" class="w-full h-full object-cover" />
+          <button data-idx="${idx}" class="remove-file absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/75 text-white text-xs flex items-center justify-center hover:bg-pink-600 transition">&times;</button>
+        `;
+        previewGrid.appendChild(card);
+      });
+
+      document.querySelectorAll('.remove-file').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          selectedFiles.splice(Number(e.currentTarget.dataset.idx), 1);
+          renderPreviews();
+        });
+      });
+
+      selectedCount.textContent = `${selectedFiles.length} photo${selectedFiles.length === 1 ? '' : 's'} selected`;
+      startUploadBtn.disabled = selectedFiles.length === 0;
+      clearFilesBtn.classList.toggle('hidden', selectedFiles.length === 0);
+    }
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dropzone-active');
+      });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dropzone-active');
+      });
+    });
+    dropzone.addEventListener('drop', (e) => handleFiles(e.dataTransfer.files));
+
+    clearFilesBtn.addEventListener('click', () => {
+      selectedFiles = [];
+      fileInput.value = '';
+      renderPreviews();
+      uploadStatus.classList.add('hidden');
+      progressWrap.classList.add('hidden');
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    startUploadBtn.addEventListener('click', async () => {
+      if (selectedFiles.length === 0) return;
+
+      if (!DRIVE_CONFIG.uploadEndpoint) {
+        showStatus('Google Drive Upload Endpoint set nahi hai. Upar "Drive Setup" mein apna endpoint URL daalein.', 'error');
+        return;
+      }
+
+      startUploadBtn.disabled = true;
+      clearFilesBtn.classList.add('hidden');
+      progressWrap.classList.remove('hidden');
+      uploadStatus.classList.add('hidden');
+
+      let uploaded = 0;
+      let failed = 0;
+
+      for (let i = 0; i < selectedFiles.length; i++) {
+        const file = selectedFiles[i];
+        progressText.textContent = `Uploading ${i + 1}/${selectedFiles.length}: ${file.name}`;
+
+        try {
+          const base64Data = await fileToBase64(file);
+          const res = await fetch(DRIVE_CONFIG.uploadEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              fileName: file.name,
+              mimeType: file.type,
+              base64Data
+            })
+          });
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data && data.ok === false) throw new Error(data.error || 'Drive upload failed');
+          uploaded++;
+        } catch (err) {
+          console.error('Upload error:', file.name, err);
+          failed++;
+        }
+
+        const pct = Math.round(((i + 1) / selectedFiles.length) * 100);
+        progressBar.style.width = `${pct}%`;
+        progressPct.textContent = `${pct}%`;
+      }
+
+      if (failed === 0) {
+        showStatus(`${uploaded} photo(s) seedha Google Drive folder mein upload ho gayi!`, 'success');
+        selectedFiles = [];
+        fileInput.value = '';
+        renderPreviews();
+      } else {
+        showStatus(`${uploaded} upload hui, ${failed} fail hui. Endpoint aur Drive folder permissions check karein.`, 'error');
+        startUploadBtn.disabled = false;
+        clearFilesBtn.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
