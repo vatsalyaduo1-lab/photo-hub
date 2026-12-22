@@ -161,10 +161,10 @@
   <!-- UPLOAD MODAL -->
   <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="glass w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative max-h-[90vh] flex flex-col">
-      <button id="closeUploadBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none">×</button>
+      <button id="closeUploadBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
 
       <h2 class="text-2xl font-bold mb-1">Upload Your Photos</h2>
-      <p class="text-sm text-gray-400 mb-5">JPG, JPEG, PNG & WEBP • Max <span id="maxSizeLabel">15</span>MB per photo • Direct to Google Drive</p>
+      <p class="text-sm text-gray-400 mb-5">JPG, JPEG, PNG &amp; WEBP • Max <span id="maxSizeLabel">15</span>MB per photo • Direct to Google Drive</p>
 
       <!-- Dropzone -->
       <div id="dropzone" class="border-2 border-dashed border-white/20 rounded-2xl p-8 text-center cursor-pointer hover:border-pink-400/70 transition mb-4">
@@ -172,7 +172,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mx-auto text-pink-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
         </svg>
-        <p class="font-medium text-white">Drag & drop photos here, or <span class="text-pink-400 underline">browse gallery</span></p>
+        <p class="font-medium text-white">Drag &amp; drop photos here, or <span class="text-pink-400 underline">browse gallery</span></p>
         <p class="text-xs text-gray-400 mt-1">Select multiple photos at once</p>
       </div>
 
@@ -209,9 +209,9 @@
   <!-- BACKEND & GOOGLE DRIVE CONFIG MODAL -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="glass w-full max-w-xl rounded-3xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
-      <button id="closeSettingsBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none">×</button>
+      <button id="closeSettingsBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
 
-      <h2 class="text-2xl font-bold mb-1">Drive & Supabase Configuration</h2>
+      <h2 class="text-2xl font-bold mb-1">Drive &amp; Supabase Configuration</h2>
       <p class="text-sm text-gray-400 mb-5">Photos are never stored in Supabase Storage—they go straight to your Google Drive folder via your backend endpoint.</p>
 
       <div class="space-y-4">
@@ -230,6 +230,12 @@
         <div>
           <label class="block text-xs uppercase tracking-wider text-gray-300 mb-1.5">Upload Endpoint URL (POST multipart/form-data)</label>
           <input id="cfgEndpoint" type="url" placeholder="https://yevumyojcqfythpmgkwf.supabase.co/functions/v1/upload-to-drive"
+            class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-300 mb-1.5">Supabase Publishable / Anon Key (Optional, if JWT enabled)</label>
+          <input id="cfgAnonKey" type="password" placeholder="Leave blank if JWT verification is disabled on function"
             class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-500" />
         </div>
 
@@ -258,6 +264,7 @@
       folderUrl: localStorage.getItem('malang_drive_url') || INITIAL_FOLDER_URL,
       supabaseUrl: localStorage.getItem('malang_supabase_url') || INITIAL_SUPABASE_URL,
       uploadEndpoint: localStorage.getItem('malang_upload_endpoint') || INITIAL_UPLOAD_ENDPOINT,
+      anonKey: localStorage.getItem('malang_supabase_anon_key') || '',
       maxSizeMB: Number(localStorage.getItem('malang_max_mb')) || 15,
       allowedTypes: ['image/jpeg', 'image/jpg', 'image/png', 'image/webp']
     };
@@ -288,6 +295,7 @@
     const cfgFolderUrl = document.getElementById('cfgFolderUrl');
     const cfgSupabaseUrl = document.getElementById('cfgSupabaseUrl');
     const cfgEndpoint = document.getElementById('cfgEndpoint');
+    const cfgAnonKey = document.getElementById('cfgAnonKey');
     const cfgMaxSize = document.getElementById('cfgMaxSize');
     const saveSettingsBtn = document.getElementById('saveSettingsBtn');
     const settingsMsg = document.getElementById('settingsMsg');
@@ -298,6 +306,7 @@
       cfgFolderUrl.value = APP_CONFIG.folderUrl;
       cfgSupabaseUrl.value = APP_CONFIG.supabaseUrl;
       cfgEndpoint.value = APP_CONFIG.uploadEndpoint;
+      cfgAnonKey.value = APP_CONFIG.anonKey;
       cfgMaxSize.value = APP_CONFIG.maxSizeMB;
     }
     applyConfig();
@@ -326,11 +335,13 @@
       APP_CONFIG.folderUrl = cfgFolderUrl.value.trim() || INITIAL_FOLDER_URL;
       APP_CONFIG.supabaseUrl = (cfgSupabaseUrl.value.trim() || INITIAL_SUPABASE_URL).replace(/\/+$/, '');
       APP_CONFIG.uploadEndpoint = cfgEndpoint.value.trim() || `${APP_CONFIG.supabaseUrl}/functions/v1/upload-to-drive`;
+      APP_CONFIG.anonKey = cfgAnonKey.value.trim();
       APP_CONFIG.maxSizeMB = Math.max(1, Number(cfgMaxSize.value) || 15);
 
       localStorage.setItem('malang_drive_url', APP_CONFIG.folderUrl);
       localStorage.setItem('malang_supabase_url', APP_CONFIG.supabaseUrl);
       localStorage.setItem('malang_upload_endpoint', APP_CONFIG.uploadEndpoint);
+      localStorage.setItem('malang_supabase_anon_key', APP_CONFIG.anonKey);
       localStorage.setItem('malang_max_mb', String(APP_CONFIG.maxSizeMB));
 
       applyConfig();
@@ -379,7 +390,7 @@
         card.className = 'relative group rounded-xl overflow-hidden aspect-square bg-black/40 border border-white/10';
         card.innerHTML = `
           <img src="${url}" alt="${file.name}" class="w-full h-full object-cover" />
-          <button data-idx="${idx}" class="remove-file absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/75 text-white text-xs flex items-center justify-center hover:bg-pink-600 transition">×</button>
+          <button data-idx="${idx}" class="remove-file absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/75 text-white text-xs flex items-center justify-center hover:bg-pink-600 transition">&times;</button>
         `;
         previewGrid.appendChild(card);
       });
@@ -447,9 +458,16 @@
         formData.append('file', file);
         formData.append('folderUrl', APP_CONFIG.folderUrl);
 
+        const headers = {};
+        if (APP_CONFIG.anonKey) {
+          headers['apikey'] = APP_CONFIG.anonKey;
+          headers['Authorization'] = `Bearer ${APP_CONFIG.anonKey}`;
+        }
+
         try {
           const res = await fetch(APP_CONFIG.uploadEndpoint, {
             method: 'POST',
+            headers,
             body: formData
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
